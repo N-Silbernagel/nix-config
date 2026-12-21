@@ -10,7 +10,6 @@
   home.packages = with pkgs; [
     # Core CLI tools (migrated from brew)
     git
-    gitflow
     jq
     ripgrep
     fd
@@ -23,21 +22,17 @@
     zsh
 
     # Secrets & backup
-    restic
     sops
 
     # Tunnels & cloud
     gh
-    google-cloud-sdk
 
     # Language toolchains
     nodejs_24
     python313
     uv
     gopls
-    zig
     zls
-    deno
 
     # Editors & media
     neovim
