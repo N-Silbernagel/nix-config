@@ -10,18 +10,24 @@
     shell = pkgs.zsh;
   };
 
-  # Keep Homebrew around for GUI apps (casks); CLI packages come from nix.
+  # Homebrew is kept for packages that should track upstream releases
+  # (self-updating casks) or have no nixpkgs packaging (asimov).
   homebrew = {
     enable = true;
     onActivation = {
       autoUpdate = false;
-      # Don't let brew manage anything yet; we'll clean up manually first.
-      cleanup = "none";
+      # Remove brew-installed packages no longer declared here (e.g. the
+      # old bluesnooze cask after it moved to nixpkgs below).
+      cleanup = "uninstall";
     };
-    # Empty for now: GUI casks will be declared here later.
-    casks = [ ];
-    brews = [ ];
+    # GUI apps that should always be up-to-date.
+    casks = [ "sbx" "opencode-desktop" ];
+    # asimov has no nixpkgs packaging but is an important part of backups.
+    brews = [ "asimov" ];
   };
+
+  # GUI-level apps from nixpkgs. Bluesnooze moves from brew to nixpkgs.
+  environment.systemPackages = [ pkgs.bluesnooze ];
 
   environment.variables.EDITOR = "nvim";
 

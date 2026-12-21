@@ -57,7 +57,7 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
-    initExtra = '''
+    initExtra = ''
       # Completion
       autoload -Uz compinit
       compinit -u
@@ -70,8 +70,7 @@
       eval "$(starship init zsh)"
 
       alias git='LC_ALL=en_US git'
-      . "$HOME/.cargo/env"
-    ''';
+    '';
   };
 
   programs.fzf = {
