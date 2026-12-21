@@ -63,9 +63,6 @@
       compinit -u
       zstyle ':completion:*' use-cache on
 
-      # Python (legacy pyenv shims; primary python is nix python313 + uv)
-      export PATH="${HOME}/.pyenv/shims:${PATH}"
-
       # Local binaries
       export PATH="$HOME/.local/bin:$PATH"
 
