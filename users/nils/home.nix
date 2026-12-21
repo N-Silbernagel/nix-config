@@ -1,11 +1,10 @@
-{ config, pkgs, username, ... }:
+{ config, lib, pkgs, username, ... }:
 
 {
   home.username = "${username}";
   home.homeDirectory = "/Users/${username}";
 
-  home.stateVersion = "25.11";
-  home.enableNixpkgsReleaseCheck = false; # pinned nixpkgs 26.05 + hm release-25.11 is intentional for now
+  home.stateVersion = "26.05";
 
   home.packages = with pkgs; [
     # Core CLI tools (migrated from brew)
@@ -52,19 +51,22 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
-    initExtra = ''
-      # Completion
+    # Cache the completion dump so compinit only rescans when fpath changes.
+    completionInit = ''
       autoload -Uz compinit
-      compinit -u
+      local zsh_cache="''${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+      mkdir -p "$zsh_cache"
+      if [[ -f "$zsh_cache/zcompdump" ]]; then
+        compinit -d "$zsh_cache/zcompdump" -C 2>/dev/null
+      else
+        compinit -d "$zsh_cache/zcompdump" 2>/dev/null
+      fi
       zstyle ':completion:*' use-cache on
+    '';
 
+    initContent = lib.mkOrder 1000 ''
       # Local binaries
       export PATH="$HOME/.local/bin:$PATH"
-
-      # Prompt
-      eval "$(starship init zsh)"
-
-      alias git='LC_ALL=en_US git'
     '';
   };
 

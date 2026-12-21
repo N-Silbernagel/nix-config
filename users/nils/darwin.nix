@@ -16,20 +16,20 @@
     enable = true;
     onActivation = {
       autoUpdate = false;
-      # Remove brew-installed packages no longer declared here (e.g. the
-      # old bluesnooze cask after it moved to nixpkgs below).
+      # Remove brew-installed packages no longer declared here.
       cleanup = "uninstall";
     };
     # GUI apps that should always be up-to-date.
-    casks = [ "sbx" "opencode-desktop" ];
+    casks = [ "sbx" "opencode-desktop" "bluesnooze" ];
     # asimov has no nixpkgs packaging but is an important part of backups.
     brews = [ "asimov" ];
   };
 
-  # GUI-level apps from nixpkgs. Bluesnooze moves from brew to nixpkgs.
-  environment.systemPackages = [ pkgs.bluesnooze ];
-
-  environment.variables.EDITOR = "nvim";
+  # System-wide env so git/scripts/GUI apps all see English output and nvim.
+  environment.variables = {
+    EDITOR = "nvim";
+    LANG = "en_US.UTF-8";
+  };
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
