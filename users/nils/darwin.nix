@@ -27,6 +27,10 @@
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
+  # GUI-level fonts must be declared here (not in home.packages) so macOS
+  # font registration sees them.
+  fonts.packages = [ pkgs.fira-code ];
+
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   nixpkgs.config.allowUnfreePredicate = pkg:
@@ -41,6 +45,4 @@
 
   system.keyboard.enableKeyMapping = true;
   system.keyboard.remapCapsLockToEscape = true;
-
-  environment.pathsToLink = [ "/share/zsh-syntax-highlighting" ];
 }
