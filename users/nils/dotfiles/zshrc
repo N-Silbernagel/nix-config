@@ -1,0 +1,28 @@
+# Completion
+autoload -Uz compinit
+compinit -u
+zstyle ':completion:*' use-cache on
+
+# fzf keybindings (Ctrl-R, Ctrl-T, Ctrl-Alt)
+source <(fzf --zsh)
+
+# Zsh plugins (nix home packages; syntax highlighting must load last)
+source "/etc/profiles/per-user/$USER/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "/etc/profiles/per-user/$USER/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+# Java (user-installed JDKs under ~/Library/Java; not brew-managed)
+export JAVA_HOME=$(/usr/libexec/java_home -v21)
+
+# Sublime Text CLI helper (app installed, GUI out of nix scope)
+export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
+
+# Python (legacy pyenv shims; primary python is nix python313 + uv)
+export PATH="${HOME}/.pyenv/shims:${PATH}"
+
+# Local binaries
+export PATH="$HOME/.local/bin:$PATH"
+
+# Prompt
+eval "$(starship init zsh)"
+
+alias git='LC_ALL=en_US git'
