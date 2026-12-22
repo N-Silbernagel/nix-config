@@ -1,8 +1,0 @@
-[core]
-	autocrlf = input
-[gpg]
-	format = ssh
-[commit]
-	gpgsign = true
-[init]
-	defaultBranch = main

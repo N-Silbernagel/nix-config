@@ -9,7 +9,15 @@
     pi.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, nix-darwin, home-manager, pi, ... }@inputs:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nix-darwin,
+      home-manager,
+      pi,
+      ...
+    }@inputs:
     let
       system = "aarch64-darwin";
       username = "nilssilbernagel";
@@ -18,6 +26,8 @@
       specialArgs = { inherit inputs username; };
     in
     {
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
+
       darwinConfigurations.${hostname} = nix-darwin.lib.darwinSystem {
         inherit system specialArgs;
         modules = [
