@@ -20,7 +20,7 @@
       cleanup = "uninstall";
     };
     # GUI apps that should always be up-to-date.
-    casks = [ "sbx" "opencode-desktop" "bluesnooze" ];
+    casks = [ "sbx" "opencode-desktop" "bluesnooze" "thaw-app/tap/thaw@2" ];
     # asimov has no nixpkgs packaging but is an important part of backups.
     brews = [ "asimov" ];
   };
