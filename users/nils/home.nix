@@ -18,7 +18,7 @@
     ripgrep
     fd
     fzf
-    ncdu
+    gdu
     btop
 
     # Shells & prompt
